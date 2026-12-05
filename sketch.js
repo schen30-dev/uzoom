@@ -132,16 +132,6 @@ function draw() {
     }
   }
 
-
-  if (selected != -1 && posterMode == false) {
-    let it = items[selected];
-    noFill();
-    stroke('#2C2C34');
-    strokeWeight(2);
-    rect(it.x - 5, it.y - 5, it.w + 10, it.h + 10);
-    noStroke();
-  }
-
   if (posterMode) {
     drawPoster();
   } else {
