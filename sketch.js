@@ -63,8 +63,7 @@ let btnH = 46;
 // Poster mode and buttons
 let posterMode = false;   // has the room turned into a poster?
 let doneBtn = { x: 860, y: 22, w: 120, h: 44 };
-let saveBtn = { x: 290, y: roomHeight + 106, w: 190, h: 44 };
-let newBtn  = { x: 520, y: roomHeight + 106, w: 190, h: 44 };
+let newBtn  = { x: 405, y: roomHeight + 106, w: 190, h: 44 };
 
 // Night mode button (pop = little bounce when pressed)
 let nightBtn   = { x: 758, y: 22, w: 90, h: 44, pop: 0 };
@@ -348,11 +347,8 @@ function mousePressed() {
     return;
   }
 
-  // Poster mode: only SAVE or NEW ROOM work
+  // Poster mode: only NEW ROOM works
   if (posterMode) {
-    if (overButton(saveBtn)) {
-      get(0, 0, width, roomHeight + 96).save('my-uzoom-room', 'png');   // save only the poster area
-    }
     if (overButton(newBtn)) {
       startNewRoom();
     }
@@ -641,10 +637,9 @@ function drawPoster() {
     rect(x, roomHeight + 88, 20, 8);
   }
 
-  // Button area below (not saved in the poster)
+  // Button area below the poster
   fill('#F7F3E8');
   rect(0, roomHeight + 96, width, height - roomHeight - 96);
-  drawButton(saveBtn, 'SAVE POSTER', '#27A868');
   drawButton(newBtn, 'NEW ROOM', '#237FC9');
 }
 
@@ -834,11 +829,4 @@ function overTrayItem(i) {
   let x = i * slotW + (slotW - w) / 2;
   let y = roomHeight + 125 - h;
   return mouseX > x && mouseX < x + w && mouseY > y && mouseY < roomHeight + 125;
-}
-
-
-// Clicking the nav or buttons smoothly scrolls to that part of the page
-// (the p5 editor shows the page in a small iframe where normal #links don't jump, so we use this function)
-function goTo(id) {
-  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
 }
