@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>UZOOM — Zoom Into Your Unique Space</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@luzixu/vivo-sans@0.1.2/index.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ 
+  <div class="top-stripe"></div>
+
+  <!-- 导航：logo 在左，链接在右 -->
+  <nav>
+    <a class="nav-logo" href="#top" onclick="goTo('top'); return false;"><img src="logo-dark.svg" alt="UZOOM"></a>
+    <a href="#story" onclick="goTo('story'); return false;">STORY</a>
+    <a href="#collection" onclick="goTo('collection'); return false;">COLLECTION</a>
+    <a href="#play" onclick="goTo('play'); return false;">PLAY</a>
+  </nav>
+
+  <!-- 首页：实物效果图 -->
+  <section class="hero" id="top">
+    <h1><img class="hero-logo" src="logo-white.svg" alt="UZOOM"></h1>
+    <p class="tagline">ZOOM INTO YOUR UNIQUE SPACE</p>
+    <p class="hero-text">Playful furniture for people who rent. No renovation needed: just a few pieces to make your room feel like you.</p>
+    <a class="button" href="#play" onclick="goTo('play'); return false;">PLAY THE ROOM ↓</a>
+  </section>
+  <div class="stripes"></div>
+
+  <!-- 品牌故事（挂着的家具剪影在两边） -->
+  <div class="story-wrap">
+    <img class="tag tag-pink" src="tag-pink.svg" alt="">
+    <div class="cord"></div>
+    <img class="tag tag-yellow" src="tag-yellow.svg" alt="">
+    <img class="tag tag-green" src="tag-green.svg" alt="">
+    <img class="tag tag-chair" src="tag-chair.svg" alt="">
+
+    <section class="story" id="story">
+      <h2>WHY UZOOM?</h2>
+      <p class="story-text">City renters are tired of generic, mass-produced furniture. They love the playful spirit of Memphis design, but not its high price or over-the-top forms. UZOOM keeps Memphis's geometry and bold colors, and turns them into practical pieces for small rented spaces. No major renovation needed: with just a few items, home becomes a place for self-expression.</p>
+      <div class="keywords">
+        <span class="pill">FREE &amp; PERSONAL</span>
+        <span class="pill">GEOMETRIC COLOR CONTRAST</span>
+        <span class="pill">YOUNG &amp; MODERN</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- 家具系列：卡片 -->
+  <section class="collection" id="collection">
+    <h2>THE COLLECTION</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="art" style="background: linear-gradient(to top left, #237FC9 50%, #F8C6DD 50%);"><img src="lamp.png" alt=""><span class="new">NEW</span></div>
+        <p class="title">TABLE LAMP</p><p class="sub">Wavy-base Striped Table Lamp</p><p class="num">01</p>
+      </div>
+      <div class="card">
+        <div class="art" style="background: linear-gradient(to top left, #F8C6DD 50%, #F2E47F 50%);"><img src="cabinet.png" alt=""></div>
+        <p class="title">SIDE CABINET</p><p class="sub">Sphere Striped Side Cabinet</p><p class="num">02</p>
+      </div>
+      <div class="card">
+        <div class="art" style="background: linear-gradient(to top left, #E67C34 50%, #F2E47F 50%);"><img src="chair.png" alt=""></div>
+        <p class="title">ACCENT CHAIR</p><p class="sub">Ball-leg Accent Chair</p><p class="num">03</p>
+      </div>
+      <div class="card">
+        <div class="art" style="background: linear-gradient(to top left, #F8C6DD 50%, #27A868 50%);"><img src="sofa.png" alt=""></div>
+        <p class="title">SPHERE SOFA</p><p class="sub">Contrast-color Sphere-arm Sofa</p><p class="num">04</p>
+      </div>
+      <div class="card">
+        <div class="art" style="background: linear-gradient(to top left, #27A868 50%, #F2E47F 50%);"><img src="pendant.png" alt=""></div>
+        <p class="title">DOME PENDANT</p><p class="sub">Dome-shaped Pendant Lamp</p><p class="num">05</p>
+      </div>
+      <div class="card">
+        <div class="art" style="background: linear-gradient(to top left, #F2E47F 50%, #E67C34 50%);"><img src="stool.png" alt=""><span class="new">NEW</span></div>
+        <p class="title">ROUND STOOL</p><p class="sub">Color-block Round Side Stool</p><p class="num">06</p>
+      </div>
+      <div class="card">
+        <div class="art" style="background: linear-gradient(to top left, #237FC9 50%, #F2E47F 50%);"><img src="peaked-pendant.png" alt=""></div>
+        <p class="title">PEAKED PENDANT</p><p class="sub">Peaked Striped Pendant Light</p><p class="num">07</p>
+      </div>
+      <div class="card">
+        <div class="art" style="background: linear-gradient(to top left, #F8C6DD 50%, #237FC9 50%);"><img src="curly-table.png" alt=""></div>
+        <p class="title">CURLY TABLE</p><p class="sub">Curved-leg Round Side Table</p><p class="num">08</p>
+      </div>
+      <div class="card">
+        <div class="art" style="background: linear-gradient(to top left, #237FC9 50%, #F8C6DD 50%);"><img src="plaid-chair.png" alt=""></div>
+        <p class="title">PLAID CHAIR</p><p class="sub">Plaid-patchwork Backrest Chair</p><p class="num">09</p>
+      </div>
+      <div class="card">
+        <div class="art" style="background: linear-gradient(to top left, #27A868 50%, #F2E47F 50%);"><img src="collage-table.png" alt=""></div>
+        <p class="title">COLLAGE TABLE</p><p class="sub">Multi-layer Collage Side Table</p><p class="num">10</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 房间游戏 -->
+  <section class="play" id="play">
+    <h2>ZOOM INTO YOUR ROOM</h2>
+    <p class="section-text">A renter needs your help. Read their request, furnish the room, and turn it into a poster.</p>
+    <!-- p5 画布会被放在这里 -->
+    <div id="room"></div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="footer-inner">
+      <div class="col brand">
+        <img class="footer-logo" src="logo-white.svg" alt="UZOOM">
+        <p class="slogan">Zoom into your unique space.</p>
+        <p class="about">Playful, Memphis-inspired furniture for people who rent. No renovation needed.</p>
+      </div>
+      <div class="col follow">
+        <p class="col-title">NEWSLETTER</p>
+        <input class="email" type="text" placeholder="Your email">
+        <button class="signup">SIGN UP</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 UZOOM. All rights reserved.</span>
+      <span class="legal">Privacy Policy &nbsp;&nbsp;&nbsp; Terms of Use</span>
+    </div>
+  </footer>
+
+  <script src="sketch.js"></script>
+</body>
+</html>

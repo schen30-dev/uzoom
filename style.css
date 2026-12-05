@@ -1,0 +1,390 @@
+/* ---------- 整个页面 ---------- */
+html {
+  scroll-behavior: smooth;   /* 点导航时平滑滚动 */
+}
+
+body {
+  background-color: #F7F3E8;
+  color: #2C2C34;
+  font-family: "vivo Sans", Helvetica, Arial, sans-serif;   /* 品牌字体 vivo Sans；没装这个字体的电脑会用 Helvetica */
+  margin: 0;
+}
+
+section {
+  width: 1000px;
+  margin: 0 auto;
+  padding: 70px 0;
+  text-align: center;
+}
+
+h2 {
+  color: #237FC9;
+  font-size: 44px;
+  margin: 0 0 10px 0;
+  letter-spacing: 1px;
+}
+
+.section-text {
+  font-size: 17px;
+  margin: 0 0 36px 0;
+}
+
+/* 最上面的条纹：一小段条纹图案，横向重复铺满 */
+.top-stripe {
+  height: 18px;
+  background-color: #F7F3E8;
+  background-image: url("stripe.svg");
+  background-repeat: repeat-x;
+}
+
+/* 粉色色条（没有黑线） */
+.stripes {
+  height: 18px;
+  background-color: #F8C6DD;
+}
+
+/* ---------- 导航 ---------- */
+nav {
+  background-color: #F7F3E8;
+  text-align: right;      /* 链接靠右 */
+  padding: 16px 26px 16px 28px;
+  line-height: 30px;
+}
+
+nav a {
+  color: #2C2C34;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin: 0 0 0 26px;
+}
+
+nav a:hover {
+  color: #E62E2E;
+}
+
+nav .nav-logo {
+  float: left;            /* logo 放到最左边 */
+  margin: 0;
+}
+
+nav .nav-logo img {
+  height: 21px;
+  vertical-align: middle;
+}
+
+/* ---------- 首页：实物效果图 ---------- */
+.hero {
+  width: auto;
+  height: 640px;
+  padding: 0;
+  color: #F7F3E8;
+  /* 两层背景：上面一层半透明深色，让白字看得清；下面一层是照片 */
+  background-image: linear-gradient(rgba(13, 20, 38, 0.28), rgba(13, 20, 38, 0.28)), url("hero-hd.jpg");
+  background-size: cover;          /* 照片铺满整个区域 */
+  background-position: center;
+}
+
+.hero h1 {
+  margin: 0;
+  padding-top: 105px;
+  line-height: 0;
+}
+
+.hero-logo {
+  width: 491px;          /* 白色 UZOOM logo 代替文字标题 */
+}
+
+.tagline {
+  font-size: 18px;
+  letter-spacing: 6px;
+  font-weight: bold;
+  margin: 18px 0 0 0;
+}
+
+.hero-text {
+  font-size: 18px;
+  width: 560px;
+  margin: 36px auto 39px auto;
+  line-height: 1.5;
+}
+
+.button {
+  display: inline-block;
+  background-color: #E62E2E;
+  color: #F7F3E8;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 14px 30px;
+  border-radius: 30px;
+}
+
+.button:hover {
+  background-color: #27A868;
+}
+
+/* ---------- 品牌故事 + 挂着的剪影 ---------- */
+.story-wrap {
+  position: relative;   /* 剪影以这一块为范围定位 */
+  overflow: hidden;
+}
+
+.story {
+  position: relative;   /* 文字在挂件上面一层 */
+  z-index: 1;
+  padding-bottom: 30px;
+}
+
+.tag {
+  position: absolute;
+}
+
+/* 位置都从页面中线算起（50% = 中线），这样窗口变窄时，
+   挂件会被推到边外，而不是压到中间的文字上 */
+.tag-pink   { left: calc(50% - 615px); top: 46px; height: 228px; }
+.tag-yellow { left: calc(50% - 478px); top: 0px;  height: 160px; }
+.tag-green  { left: calc(50% + 369px); top: -12px; height: 213px; }
+.tag-chair  { left: calc(50% + 472px); top: 6px;  height: 243px; }
+
+/* 粉色吊灯加长的那一段绿线 */
+.cord {
+  position: absolute;
+  left: calc(50% - 531px);
+  top: -12px;
+  width: 5px;
+  height: 105px;
+  background-color: #009961;
+}
+
+.story-text {
+  width: 720px;
+  margin: 10px auto 24px auto;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.pill {
+  display: inline-block;
+  background-color: #F2E47F;
+  border-radius: 30px;
+  padding: 10px 22px;
+  margin: 6px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* ---------- 家具卡片 ---------- */
+.cards {
+  width: 1200px;
+  font-size: 0;              /* 去掉卡片之间多出来的空格，一行才放得下 5 张 */
+  margin: 36px 0 0 -100px;   /* 比 1000 宽一点，往两边靠 */
+}
+
+.card {
+  display: inline-block;
+  position: relative;        /* 里面的东西以卡片为范围定位 */
+  width: 216px;
+  height: 232px;
+  margin: 0 12px 30px 12px;
+  background-color: #FFFCF5;
+  border-radius: 16px;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* 斜切成两种颜色的图片区（颜色写在每张卡片的 style 里） */
+.art {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 184px;
+  height: 164px;
+  text-align: center;
+  line-height: 164px;
+}
+
+.art img {
+  max-width: 136px;
+  max-height: 136px;
+  vertical-align: middle;
+}
+
+.new {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background-color: #FFFCF5;
+  color: #D4622B;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 15px;
+  padding: 3px 7px;
+}
+
+.card p {
+  position: absolute;
+  margin: 0;
+  color: #111111;
+}
+
+.title {
+  left: 16px;
+  top: 189px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.sub {
+  left: 16px;
+  top: 210px;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.num {
+  right: 16px;
+  top: 192px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #111111;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 24px;
+  text-align: center;
+}
+
+/* ---------- 房间游戏 ---------- */
+/* 游戏外面套一块蓝色色块，让画布的边缘和网页背景分开 */
+#room {
+  width: 1000px;
+  margin: 0 auto;
+  padding: 18px;
+  background-color: #237FC9;
+  border-radius: 24px;
+}
+
+#room canvas {
+  display: block;
+  border-radius: 12px;
+}
+
+/* ---------- 页脚 ---------- */
+footer {
+  margin-top: 0px;
+  background-color: #237FC9;
+  color: #F7F3E8;
+}
+
+.footer-inner {
+  width: 1129px;
+  font-size: 0;              /* 同样去掉栏与栏之间多出来的空格 */
+  height: 205px;
+  margin: 0 0 0 calc(50% - 560px);
+  padding-top: 56px;
+  box-sizing: border-box;
+}
+
+.col {
+  display: inline-block;
+  width: 150px;
+  vertical-align: top;
+}
+
+.brand  { width: 805px; }   /* 左边品牌区，右边只留订阅 */
+.help   { width: 150px; }
+.follow { width: 324px; margin-top: 48px; }
+
+.footer-logo {
+  height: 32px;
+}
+
+.slogan {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 8px 0 10px 0;
+}
+
+.about {
+  font-size: 13px;
+  line-height: 1.5;
+  width: 260px;
+  margin: 0;
+  opacity: 0.8;
+}
+
+.col-title {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 0 0 12px 0;
+}
+
+.col a {
+  display: block;
+  color: #F7F3E8;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 26px;
+  opacity: 0.9;
+}
+
+.col a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* 还没有对应页面的项目：只是文字，鼠标放上去没有任何变化 */
+.col .plain {
+  display: block;
+  font-size: 14px;
+  line-height: 26px;
+  opacity: 0.9;
+}
+
+.ig {
+  vertical-align: -3px;
+  margin-right: 8px;
+}
+
+.newsletter {
+  margin-top: 20px;
+}
+
+.email {
+  width: 220px;
+  height: 38px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 19px;
+  padding: 0 16px;
+  background-color: #F7F3E8;
+  font-size: 13px;
+}
+
+.signup {
+  width: 96px;
+  height: 38px;
+  margin-left: 4px;
+  border: none;
+  border-radius: 19px;
+  background-color: #E62E2E;
+  color: #F7F3E8;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.footer-bottom {
+  background-color: #1B6CAF;
+  height: 44px;
+  line-height: 44px;
+  padding: 0 80px;
+  font-size: 12px;
+}
+
+.legal {
+  float: right;
+}
