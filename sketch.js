@@ -67,7 +67,6 @@ let newBtn  = { x: 405, y: roomHeight + 106, w: 190, h: 44 };
 
 // Night mode button (pop = little bounce when pressed)
 let nightBtn   = { x: 758, y: 22, w: 90, h: 44, pop: 0 };
-let flipBtn    = { x: 0, y: 0, w: 30, h: 30 };   // flip button next to the selected furniture, follows it
 
 // Night mode
 let nightMode = false;
@@ -141,21 +140,6 @@ function draw() {
     strokeWeight(2);
     rect(it.x - 5, it.y - 5, it.w + 10, it.h + 10);
     noStroke();
-
-    // Flip button: small dark circle at the top-left corner of the selection box
-    flipBtn.x = it.x - 20;
-    flipBtn.y = it.y - 20;
-    if (flipBtn.x < 0) flipBtn.x = 0;
-    if (flipBtn.y < 0) flipBtn.y = 0;
-    fill('#2C2C34');
-    circle(flipBtn.x + 15, flipBtn.y + 15, 32);
-    fill('#F7F3E8');
-    textSize(16);
-    textStyle(BOLD);
-    textAlign(CENTER, CENTER);
-    text('↔', flipBtn.x + 15, flipBtn.y + 15);
-    textAlign(LEFT, BASELINE);
-    textStyle(NORMAL);
   }
 
   if (posterMode) {
@@ -316,8 +300,7 @@ function addItem(type, x, y) {
     w: w,
     h: h,
     hanging: (names[type] == 'pendant' || names[type] == 'peaked-pendant'),
-    pop: 10,          // bounce once when added
-    flipped: false    // flipped left/right?
+    pop: 10           // bounce once when added
   };
   items.push(item);
   selected = items.length - 1;
@@ -370,13 +353,6 @@ function mousePressed() {
   if (overButton(nightBtn)) {
     nightMode = !nightMode;   // true becomes false, false becomes true
     nightBtn.pop = 6;
-    return;
-  }
-
-  // Click the ↔ next to the selected furniture: flip left/right
-  if (selected != -1 && overButton(flipBtn)) {
-    items[selected].flipped = !items[selected].flipped;
-    items[selected].pop = 8;
     return;
   }
 
@@ -674,19 +650,10 @@ function changeFloor() {
   floorIndex = nextFloor;
 }
 
-// ---------- Draw one piece of furniture: can bounce and flip ----------
+// ---------- Draw one piece of furniture: bounces when added or clicked ----------
 function drawItem(it) {
   let g = it.pop;   // the bigger pop is, the bigger the furniture
-  if (it.flipped) {
-    // Flip: move the origin to the right edge, then reverse the x direction
-    push();
-    translate(it.x + it.w, it.y);
-    scale(-1, 1);
-    image(images[it.type], -g, -g, it.w + g * 2, it.h + g * 2);
-    pop();
-  } else {
-    image(images[it.type], it.x - g, it.y - g, it.w + g * 2, it.h + g * 2);
-  }
+  image(images[it.type], it.x - g, it.y - g, it.w + g * 2, it.h + g * 2);
 }
 
 // ---------- Night mode ----------
@@ -730,7 +697,7 @@ function drawTutorial() {
   let angle = sin(frameCount * 0.12) * tutSwing;
 
   let w = 420;
-  let h = 430;
+  let h = 398;
   let nailX = width / 2;
   let nailY = tutY - 70;   // nail is 70 px above the board
 
@@ -771,7 +738,6 @@ function drawTutorial() {
   // How to play: small pink labels on the left, instructions on the right
   let rows = [
     ['DRAG', 'move furniture'],
-    ['↔', 'flip furniture'],
     ['DELETE', 'remove furniture'],
     ['W', 'change the wall'],
     ['F', 'change the floor'],
