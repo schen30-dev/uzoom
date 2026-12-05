@@ -1,12 +1,12 @@
-/* ---------- 整个页面 ---------- */
+/* ---------- Whole page ---------- */
 html {
-  scroll-behavior: smooth;   /* 点导航时平滑滚动 */
+  scroll-behavior: smooth;   /* smooth scrolling when clicking the nav */
 }
 
 body {
   background-color: #F7F3E8;
   color: #2C2C34;
-  font-family: "vivo Sans", Helvetica, Arial, sans-serif;   /* 品牌字体 vivo Sans；没装这个字体的电脑会用 Helvetica */
+  font-family: "vivo Sans", Helvetica, Arial, sans-serif;   /* brand font vivo Sans; falls back to Helvetica */
   margin: 0;
 }
 
@@ -29,7 +29,7 @@ h2 {
   margin: 0 0 36px 0;
 }
 
-/* 最上面的条纹：一小段条纹图案，横向重复铺满 */
+/* Top stripe: a short stripe pattern repeated across */
 .top-stripe {
   height: 18px;
   background-color: #F7F3E8;
@@ -37,16 +37,16 @@ h2 {
   background-repeat: repeat-x;
 }
 
-/* 粉色色条（没有黑线） */
+/* Pink color strip (no dark lines) */
 .stripes {
   height: 18px;
   background-color: #F8C6DD;
 }
 
-/* ---------- 导航 ---------- */
+/* ---------- Navigation ---------- */
 nav {
   background-color: #F7F3E8;
-  text-align: right;      /* 链接靠右 */
+  text-align: right;      /* links on the right */
   padding: 16px 26px 16px 28px;
   line-height: 30px;
 }
@@ -65,7 +65,7 @@ nav a:hover {
 }
 
 nav .nav-logo {
-  float: left;            /* logo 放到最左边 */
+  float: left;            /* logo on the far left */
   margin: 0;
 }
 
@@ -74,15 +74,15 @@ nav .nav-logo img {
   vertical-align: middle;
 }
 
-/* ---------- 首页：实物效果图 ---------- */
+/* ---------- Hero: product photo ---------- */
 .hero {
   width: auto;
   height: 640px;
   padding: 0;
   color: #F7F3E8;
-  /* 两层背景：上面一层半透明深色，让白字看得清；下面一层是照片 */
+  /* Two background layers: a see-through dark layer so white text is readable, then the photo */
   background-image: linear-gradient(rgba(13, 20, 38, 0.28), rgba(13, 20, 38, 0.28)), url("hero-hd.jpg");
-  background-size: cover;          /* 照片铺满整个区域 */
+  background-size: cover;          /* photo fills the whole area */
   background-position: center;
 }
 
@@ -93,7 +93,7 @@ nav .nav-logo img {
 }
 
 .hero-logo {
-  width: 491px;          /* 白色 UZOOM logo 代替文字标题 */
+  width: 491px;          /* white UZOOM logo instead of a text title */
 }
 
 .tagline {
@@ -125,14 +125,14 @@ nav .nav-logo img {
   background-color: #27A868;
 }
 
-/* ---------- 品牌故事 + 挂着的剪影 ---------- */
+/* ---------- Brand story + hanging silhouettes ---------- */
 .story-wrap {
-  position: relative;   /* 剪影以这一块为范围定位 */
+  position: relative;   /* silhouettes are positioned inside this block */
   overflow: hidden;
 }
 
 .story {
-  position: relative;   /* 文字在挂件上面一层 */
+  position: relative;   /* text sits above the hanging tags */
   z-index: 1;
   padding-bottom: 30px;
 }
@@ -141,14 +141,14 @@ nav .nav-logo img {
   position: absolute;
 }
 
-/* 位置都从页面中线算起（50% = 中线），这样窗口变窄时，
-   挂件会被推到边外，而不是压到中间的文字上 */
+/* Positions are measured from the page center (50% = center), so when the window
+   gets narrow, the tags move off the edges instead of covering the text */
 .tag-pink   { left: calc(50% - 615px); top: 46px; height: 228px; }
 .tag-yellow { left: calc(50% - 478px); top: 0px;  height: 160px; }
 .tag-green  { left: calc(50% + 369px); top: -12px; height: 213px; }
 .tag-chair  { left: calc(50% + 472px); top: 6px;  height: 243px; }
 
-/* 粉色吊灯加长的那一段绿线 */
+/* Extra green cord for the pink pendant */
 .cord {
   position: absolute;
   left: calc(50% - 531px);
@@ -175,16 +175,16 @@ nav .nav-logo img {
   letter-spacing: 1px;
 }
 
-/* ---------- 家具卡片 ---------- */
+/* ---------- Furniture cards ---------- */
 .cards {
   width: 1200px;
-  font-size: 0;              /* 去掉卡片之间多出来的空格，一行才放得下 5 张 */
-  margin: 36px 0 0 -100px;   /* 比 1000 宽一点，往两边靠 */
+  font-size: 0;              /* remove extra gaps between cards so 5 fit in a row */
+  margin: 36px 0 0 -100px;   /* a bit wider than 1000, closer to the edges */
 }
 
 .card {
   display: inline-block;
-  position: relative;        /* 里面的东西以卡片为范围定位 */
+  position: relative;        /* contents are positioned inside the card */
   width: 216px;
   height: 232px;
   margin: 0 12px 30px 12px;
@@ -194,7 +194,7 @@ nav .nav-logo img {
   vertical-align: top;
 }
 
-/* 斜切成两种颜色的图片区（颜色写在每张卡片的 style 里） */
+/* Image area split diagonally into two colors (colors set in each card's style) */
 .art {
   position: absolute;
   left: 16px;
@@ -256,8 +256,8 @@ nav .nav-logo img {
   text-align: center;
 }
 
-/* ---------- 房间游戏 ---------- */
-/* 游戏外面套一块蓝色色块，让画布的边缘和网页背景分开 */
+/* ---------- Room game ---------- */
+/* A blue panel around the game to separate the canvas from the page background */
 #room {
   width: 1000px;
   margin: 0 auto;
@@ -271,7 +271,7 @@ nav .nav-logo img {
   border-radius: 12px;
 }
 
-/* ---------- 页脚 ---------- */
+/* ---------- Footer ---------- */
 footer {
   margin-top: 0px;
   background-color: #237FC9;
@@ -280,7 +280,7 @@ footer {
 
 .footer-inner {
   width: 1129px;
-  font-size: 0;              /* 同样去掉栏与栏之间多出来的空格 */
+  font-size: 0;              /* also remove extra gaps between columns */
   height: 205px;
   margin: 0 0 0 calc(50% - 560px);
   padding-top: 56px;
@@ -293,7 +293,7 @@ footer {
   vertical-align: top;
 }
 
-.brand  { width: 805px; }   /* 左边品牌区，右边只留订阅 */
+.brand  { width: 805px; }   /* brand on the left, newsletter on the right */
 .help   { width: 150px; }
 .follow { width: 324px; margin-top: 48px; }
 
@@ -336,7 +336,7 @@ footer {
   text-decoration: underline;
 }
 
-/* 还没有对应页面的项目：只是文字，鼠标放上去没有任何变化 */
+/* Items without a page yet: plain text, nothing happens on hover */
 .col .plain {
   display: block;
   font-size: 14px;
